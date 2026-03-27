@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  HR_ADMIN
+  LOCATION_HR
+}
+
+enum EmploymentStatus {
+  ACTIVE
+  TERMINATED
+  LEAVE
+}
+
+enum PositionStatus {
+  FILLED
+  VACANT
+  REVIEW_NEEDED
+}
+
+enum ReplacementStatus {
+  OPEN
+  PROPOSED
+  CONFIRMED
+  UNMATCHED
+  REVIEW_NEEDED
+  CLOSED
+}
+
+enum AuditActionType {
+  IMPORT_COMPLETED
+  IMPORT_ERROR
+  EMPLOYEE_CREATED
+  EMPLOYEE_UPDATED
+  EMPLOYEE_TERMINATED
+  POSITION_VACATED
+  REPLACEMENT_PROPOSED
+  REPLACEMENT_CONFIRMED
+  REPLACEMENT_CLEARED
+  RECORD_EDITED
+  ACCESS_GRANTED
+}
+
+model User {
+  id               String     @id @default(cuid())
+  email            String     @unique
+  fullName         String
+  role             UserRole
+  assignedLocation String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  auditLogs        AuditLog[]
+}
+
+model Location {
+  id           String             @id @default(cuid())
+  code         String             @unique
+  name         String
+  city         String
+  state        String
+  branch       String
+  region       String
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  employees    Employee[]
+  positions    Position[]
+  replacements ReplacementEvent[]
+
+  @@index([state, branch])
+}
+
+model Position {
+  id                    String               @id @default(cuid())
+  positionCode          String               @unique
+  jobTitle              String
+  department            String
+  manager               String?
+  locationId            String
+  status                PositionStatus       @default(FILLED)
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  location              Location             @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  employees             Employee[]           @relation("EmployeePositionHistory")
+  replacementEvents     ReplacementEvent[]
+
+  @@index([locationId, jobTitle, status])
+}
+
+model Employee {
+  id               String           @id @default(cuid())
+  employeeId       String           @unique
+  fullName         String
+  locationId       String
+  state            String
+  branch           String
+  jobTitle         String
+  department       String
+  manager          String?
+  employmentStatus EmploymentStatus
+  startDate        DateTime?
+  terminationDate  DateTime?
+  rehireDate       DateTime?
+  sourceSystem     String
+  importedAt       DateTime?
+  notes            String?
+  positionId       String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  location         Location         @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  position         Position?        @relation("EmployeePositionHistory", fields: [positionId], references: [id], onDelete: SetNull)
+  vacatedEvents    ReplacementEvent[] @relation("VacatedEmployee")
+  matchedEvents    ReplacementEvent[] @relation("MatchedEmployee")
+
+  @@index([locationId, jobTitle, employmentStatus])
+  @@index([terminationDate])
+}
+
+model ReplacementEvent {
+  id                          String             @id @default(cuid())
+  positionId                  String
+  locationId                  String
+  vacatedEmployeeId           String?
+  matchedReplacementEmployeeId String?
+  previousJobTitle            String
+  replacementStatus           ReplacementStatus  @default(OPEN)
+  vacancyOpenedAt             DateTime
+  vacancyClosedAt             DateTime?
+  sourceSystem                String?
+  notes                       String?
+  reviewReason                String?
+  createdAt                   DateTime           @default(now())
+  updatedAt                   DateTime           @updatedAt
+  position                    Position           @relation(fields: [positionId], references: [id], onDelete: Cascade)
+  location                    Location           @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  vacatedEmployee             Employee?          @relation("VacatedEmployee", fields: [vacatedEmployeeId], references: [id], onDelete: SetNull)
+  matchedReplacementEmployee  Employee?          @relation("MatchedEmployee", fields: [matchedReplacementEmployeeId], references: [id], onDelete: SetNull)
+
+  @@index([locationId, previousJobTitle, replacementStatus, vacancyOpenedAt])
+}
+
+model ImportBatch {
+  id            String     @id @default(cuid())
+  sourceSystem  String
+  fileName      String
+  importedAt    DateTime   @default(now())
+  importedById  String
+  rowCount      Int
+  successCount  Int
+  errorCount    Int
+  notes         String?
+}
+
+model AuditLog {
+  id              String          @id @default(cuid())
+  actionType      AuditActionType
+  entityType      String
+  entityId        String
+  locationId      String?
+  summary         String
+  beforeState     String?
+  afterState      String?
+  metadataJson    String?
+  createdAt       DateTime        @default(now())
+  userId          String?
+  user            User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([locationId, createdAt])
+  @@index([entityType, entityId])
+}

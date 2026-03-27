@@ -1,0 +1,5 @@
+employeeId,fullName,location,state,branch,jobTitle,department,manager,employmentStatus,terminationDate,rehireDate,startDate,notes
+E1001,Jordan Ellis,Houston Memorial,TX,Legacy Chapel,Funeral Director,Operations,Regional Director,TERMINATED,2026-02-18,,,Exited after relocation
+E1003,Riley Monroe,Houston Memorial,TX,Legacy Chapel,Funeral Director,Operations,Regional Director,ACTIVE,,,2026-02-24,New hire should stage against Houston director vacancy
+E3001,Camila Foster,Chicago Evergreen,IL,Evergreen Heritage,Embalmer,Care Center,Care Center Manager,TERMINATED,2026-01-30,,,Vacancy remains open
+E3002,Quentin Hale,Chicago Evergreen,IL,Evergreen Heritage,Embalmer Apprentice,Care Center,Care Center Manager,ACTIVE,,,2026-02-10,Internal move should require review

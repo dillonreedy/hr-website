@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Continuum HR | Automated Position Backfill</title>
+    <meta
+      name="description"
+      content="Automate position backfills, connect terminations to new starts, and keep every funeral home recruiting roster accurate in one live spreadsheet."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark">C</span>
+          <div>
+            <p class="eyebrow">Funeral Services Recruiting</p>
+            <a href="#overview" class="brand-name">Continuum HR</a>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Primary">
+          <a href="#workflow">Workflow</a>
+          <a href="#grid">Live Grid</a>
+          <a href="#control">Control Center</a>
+          <a href="#contact">Request Demo</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="overview">
+          <div class="hero-copy">
+            <p class="eyebrow">Auto-backfill for distributed recruiting teams</p>
+            <h1>When someone exits, the opening updates itself.</h1>
+            <p class="hero-text">
+              Built for funeral services companies with locations across the country, Continuum HR
+              automatically turns terminations into open positions, matches incoming hires, and
+              keeps every recruiter looking at the same live spreadsheet.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#grid">See The Live Roster</a>
+              <a class="button button-secondary" href="#workflow">View Workflow</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="signal signal-one"></div>
+            <div class="signal signal-two"></div>
+            <div class="visual-card">
+              <div class="visual-card-header">
+                <span>National opening flow</span>
+                <span>Synced 2 min ago</span>
+              </div>
+              <div class="visual-chart">
+                <div class="bar-group">
+                  <span>West</span>
+                  <div class="bar"><i style="--size: 74%"></i></div>
+                </div>
+                <div class="bar-group">
+                  <span>Central</span>
+                  <div class="bar"><i style="--size: 91%"></i></div>
+                </div>
+                <div class="bar-group">
+                  <span>South</span>
+                  <div class="bar"><i style="--size: 63%"></i></div>
+                </div>
+                <div class="bar-group">
+                  <span>Northeast</span>
+                  <div class="bar"><i style="--size: 48%"></i></div>
+                </div>
+              </div>
+              <div class="visual-notes">
+                <article>
+                  <strong>14</strong>
+                  <span>roles auto-opened from exits</span>
+                </article>
+                <article>
+                  <strong>9</strong>
+                  <span>replacements matched to start dates</span>
+                </article>
+                <article>
+                  <strong>3.2d</strong>
+                  <span>time saved per recruiter each week</span>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="metrics">
+          <article>
+            <span class="metric-value">1 roster</span>
+            <p>Every branch, recruiter, and recruiting lead sees the same vacancy status.</p>
+          </article>
+          <article>
+            <span class="metric-value">Auto-linked</span>
+            <p>Terminations create openings without waiting on manual spreadsheet updates.</p>
+          </article>
+          <article>
+            <span class="metric-value">Start-date aware</span>
+            <p>Incoming hires automatically close or reserve the role they are filling.</p>
+          </article>
+        </section>
+
+        <section class="workflow-section" id="workflow">
+          <div class="section-heading">
+            <p class="eyebrow">What the workflow fixes</p>
+            <h2>Replace hand-maintained openings with event-driven recruiting ops.</h2>
+          </div>
+
+          <div class="workflow-grid">
+            <article class="workflow-step">
+              <span class="step-number">01</span>
+              <h3>Termination lands from HRIS</h3>
+              <p>
+                When a funeral director, arranger, or support teammate leaves, the branch roster
+                marks the seat as open immediately.
+              </p>
+            </article>
+            <article class="workflow-step">
+              <span class="step-number">02</span>
+              <h3>Position opens automatically</h3>
+              <p>
+                The role inherits market, branch, manager, pay band, and approval status without a
+                recruiter creating a new line item by hand.
+              </p>
+            </article>
+            <article class="workflow-step">
+              <span class="step-number">03</span>
+              <h3>Incoming hire gets matched</h3>
+              <p>
+                As soon as a candidate is marked hired, the system links their start date to the
+                correct open seat and updates the coverage forecast.
+              </p>
+            </article>
+            <article class="workflow-step">
+              <span class="step-number">04</span>
+              <h3>Spreadsheet stays live</h3>
+              <p>
+                Recruiters and leaders still get the table they want, but it stays current without
+                the manual replace-this-person workflow.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="grid-section" id="grid">
+          <div class="section-heading">
+            <p class="eyebrow">Interactive roster</p>
+            <h2>A spreadsheet view that updates as people move in and out.</h2>
+            <p class="section-copy">
+              Filter the roster the way a regional recruiter would, then inspect how the open seat,
+              replacement hire, and branch coverage move together.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <label>
+              Region
+              <select id="regionFilter">
+                <option value="all">All regions</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="statusFilter">
+                <option value="all">All statuses</option>
+                <option value="Open">Open</option>
+                <option value="Matched">Matched</option>
+                <option value="Reserved">Reserved</option>
+              </select>
+            </label>
+            <label class="search-field">
+              Search
+              <input id="searchInput" type="search" placeholder="Branch, role, or recruiter" />
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Branch</th>
+                  <th>Region</th>
+                  <th>Role</th>
+                  <th>Triggered By</th>
+                  <th>Replacement</th>
+                  <th>Start Date</th>
+                  <th>Status</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody id="rosterBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="control-section" id="control">
+          <div class="section-heading">
+            <p class="eyebrow">Operations control center</p>
+            <h2>Give recruiting leadership one place to see coverage risk.</h2>
+          </div>
+
+          <div class="control-layout">
+            <div class="control-panel">
+              <h3>Automation rules</h3>
+              <ul class="rule-list">
+                <li>Open a requisition when an employee separation is marked voluntary or involuntary.</li>
+                <li>Carry over branch, location, position family, and target fill window.</li>
+                <li>Reserve the seat for an accepted candidate before day one to avoid double fills.</li>
+                <li>Flag branches with overlapping exits or no recruiter assignment.</li>
+              </ul>
+            </div>
+
+            <div class="control-panel accent-panel">
+              <h3>Why it fits funeral services</h3>
+              <p>
+                Multi-state coverage, branch-level staffing sensitivity, and steady replacement
+                hiring all make funeral-service recruiting a strong fit for automation.
+              </p>
+              <div class="coverage-list">
+                <article>
+                  <strong>Branch continuity</strong>
+                  <span>Keep licensed roles visible the moment a seat opens.</span>
+                </article>
+                <article>
+                  <strong>Regional accountability</strong>
+                  <span>Assign each opening to the right recruiter without waiting for a spreadsheet handoff.</span>
+                </article>
+                <article>
+                  <strong>Audit-ready history</strong>
+                  <span>Track who left, when the opening was created, and who filled it.</span>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta-section" id="contact">
+          <p class="eyebrow">Recruiting infrastructure, not another manual tracker</p>
+          <h2>Show HR, talent, and field leadership the same staffing picture.</h2>
+          <p>
+            Use this concept site as the starting point for a production rollout with HRIS
+            integrations, recruiter workflows, and export-ready reporting.
+          </p>
+          <a class="button button-primary" href="mailto:recruiting-ops@example.com"
+            >Request Implementation Plan</a
+          >
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
